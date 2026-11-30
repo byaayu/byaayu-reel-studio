@@ -3,515 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ByAayu AI Reel Studio V1 — Core Prototype</title>
-  <style>
-    :root {
-      --bg-navy: #101827;
-      --bg-black: #080808;
-      --card-bg: #182234;
-      --amber: #F59E0B;
-      --amber-hover: #D97706;
-      --text-white: #FFFFFF;
-      --text-muted: #9CA3AF;
-      --border: #2D3748;
-      --danger: #EF4444;
-      --success: #10B981;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-black);
-      color: var(--text-white);
-      padding: 16px;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      padding: 14px 0 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-
-    header h1 {
-      font-size: 1.4rem;
-      color: var(--amber);
-      letter-spacing: 0.5px;
-    }
-
-    header p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .card {
-      background: var(--bg-navy);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .card h2 {
-      font-size: 1rem;
-      color: var(--amber);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    textarea, input[type="file"], input[type="range"] {
-      width: 100%;
-      background: var(--bg-black);
-      color: var(--text-white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
-
-    textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    button {
-      flex: 1;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--amber);
-      color: #000;
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-record {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: var(--card-bg);
-      color: var(--text-white);
-      border: 1px solid var(--border);
-    }
-
-    .status-badge {
-      font-size: 0.8rem;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: var(--bg-black);
-      color: var(--text-muted);
-      margin-top: 8px;
-      display: block;
-    }
-
-    .canvas-wrapper {
-      display: flex;
-      justify-content: center;
-      background: #000;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    canvas {
-      width: 100%;
-      max-width: 270px;
-      height: auto;
-      aspect-ratio: 9 / 16;
-      display: block;
-    }
-
-    audio, video {
-      width: 100%;
-      margin-top: 10px;
-      border-radius: 8px;
-    }
-
-    .download-link {
-      display: none;
-      text-align: center;
-      background: var(--success);
-      color: #000;
-      font-weight: 700;
-      padding: 14px;
-      border-radius: 8px;
-      text-decoration: none;
-      margin-top: 12px;
-    }
-  </style>
+  <title>ByAayu AI Reel Studio V1</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <header>
-    <h1>ByAayu AI Reel Studio</h1>
-    <p>Build. Grow. Succeed. — V1 Core Engine</p>
+  <!-- Top Brand Header -->
+  <header class="app-header">
+    <div class="brand-title">
+      <h1>ByAayu AI Reel Studio</h1>
+      <span>Build. Grow. Succeed.</span>
+    </div>
+    <span class="version-pill">V1.0</span>
   </header>
 
-  <!-- Step 1: Script -->
-  <div class="card">
-    <h2>1. Reel Script (Hindi / Hinglish)</h2>
-    <label for="scriptInput">Har line ko ek alag scene/caption ki tarah render kiya jayega:</label>
-    <textarea id="scriptInput">Aaj ke time mein AI se video banana bahut aasaan hai.
-Lekin mehenge tools par paise kharch karne ki zaroorat nahi.
-ByAayu AI Reel Studio se apni voice aur avatar se Reel banao.
-Abhi start karo — Build. Grow. Succeed.</textarea>
-  </div>
+  <!-- Mobile Navigation Tabs -->
+  <nav class="nav-tabs" aria-label="Studio Modules">
+    <button class="nav-tab active" data-target="mod-dashboard">Dashboard</button>
+    <button class="nav-tab" data-target="mod-script">Script</button>
+    <button class="nav-tab" data-target="mod-voice">Voice</button>
+    <button class="nav-tab" data-target="mod-avatar">Avatar</button>
+    <button class="nav-tab" data-target="mod-maker">Video Maker</button>
+    <button class="nav-tab" data-target="mod-settings">Settings</button>
+  </nav>
 
-  <!-- Step 2: Avatar Upload -->
-  <div class="card">
-    <h2>2. Masked Avatar Image</h2>
-    <label for="avatarInput">Apni ByAayu masked portrait image select karein:</label>
-    <input type="file" id="avatarInput" accept="image/*" />
-    <span class="status-badge" id="avatarStatus">Default dark theme graphic active (Upload optional)</span>
-  </div>
-
-  <!-- Step 3: Voiceover -->
-  <div class="card">
-    <h2>3. Voiceover (Mic ya Audio Upload)</h2>
-    <div class="btn-row">
-      <button id="recordBtn" class="btn-record">🎙️ Start Recording</button>
-      <button id="stopRecordBtn" class="btn-secondary" disabled>⏹️ Stop</button>
+  <!-- MODULE A: DASHBOARD & MY PROJECTS -->
+  <section id="mod-dashboard" class="module-section active">
+    <div class="card">
+      <div class="card-header">
+        <h2>Studio Overview</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="num" id="totalProjectsCount">0</div>
+          <div class="lbl">Saved Projects</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">9:16</div>
+          <div class="lbl">720×1280 @ 24FPS</div>
+        </div>
+      </div>
+      <button id="newProjectBtn" class="btn btn-primary" style="width:100%;">
+        + Create New Reel Project
+      </button>
     </div>
-    <label style="margin-top:12px;" for="audioUpload">Ya MP3/WAV audio upload karein:</label>
-    <input type="file" id="audioUpload" accept="audio/*" />
-    <audio id="audioPreview" controls style="display:none;"></audio>
-    <span class="status-badge" id="voiceStatus">Koi voiceover ready nahi hai (Default 10s demo timer chalega)</span>
-  </div>
 
-  <!-- Step 4: Preview & Render -->
-  <div class="card">
-    <h2>4. Live Canvas & Video Export (9:16)</h2>
-    <div class="canvas-wrapper">
-      <canvas id="reelCanvas" width="720" height="1280"></canvas>
+    <div class="card">
+      <div class="card-header">
+        <h2>My Saved Projects (Local)</h2>
+      </div>
+      <div id="savedProjectsList"></div>
     </div>
-    <div class="btn-row" style="margin-top:14px;">
-      <button id="renderBtn" class="btn-primary">🎬 Generate & Export Reel</button>
+  </section>
+
+  <!-- MODULE B: SCRIPT STUDIO -->
+  <section id="mod-script" class="module-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Script Studio</h2>
+      </div>
+
+      <label for="hookInput">1. Hook (0–3 Seconds — Attention Grabber):</label>
+      <input type="text" id="hookInput" value="AI se Reel banana ab ₹0 mein mumkin hai!" />
+
+      <label for="bodyInput">2. Main Content (Har line = Alag Scene & Caption):</label>
+      <textarea id="bodyInput">Mehenge subscriptions par paise kharch karne ki zaroorat nahi.
+Bas apni script likho, voice record karo, aur masked avatar lagao.
+ByAayu AI Reel Studio automatically captions aur transitions add kar dega.</textarea>
+
+      <label for="ctaInput">3. Ending & Call to Action (CTA):</label>
+      <input type="text" id="ctaInput" value="Abhi follow karo — Build. Grow. Succeed." />
+
+      <span class="status-badge" id="scriptStats">Characters: 0 | Est. Duration: ~10s</span>
+
+      <div class="btn-row">
+        <button id="saveProjectBtn" class="btn btn-secondary">💾 Save Draft</button>
+        <button class="btn btn-primary" onclick="document.querySelector('[data-target=\'mod-voice\']').click()">
+          Next: Voice →
+        </button>
+      </div>
+      <span class="status-badge" id="scriptSaveStatus">Local storage active (Data stays on your phone)</span>
     </div>
-    <span class="status-badge" id="renderStatus">Ready to render (720×1280 @ 24 FPS)</span>
-    <video id="outputVideo" controls style="display:none;"></video>
-    <a id="downloadLink" class="download-link" download="ByAayu-Reel-V1.webm">⬇️ Download Reel Video</a>
-  </div>
+  </section>
 
-  <script>
-    const canvas = document.getElementById('reelCanvas');
-    const ctx = canvas.getContext('2d');
-    const scriptInput = document.getElementById('scriptInput');
-    const avatarInput = document.getElementById('avatarInput');
-    const avatarStatus = document.getElementById('avatarStatus');
-    const recordBtn = document.getElementById('recordBtn');
-    const stopRecordBtn = document.getElementById('stopRecordBtn');
-    const audioUpload = document.getElementById('audioUpload');
-    const audioPreview = document.getElementById('audioPreview');
-    const voiceStatus = document.getElementById('voiceStatus');
-    const renderBtn = document.getElementById('renderBtn');
-    const renderStatus = document.getElementById('renderStatus');
-    const outputVideo = document.getElementById('outputVideo');
-    const downloadLink = document.getElementById('downloadLink');
+  <!-- MODULE C: VOICE STUDIO -->
+  <section id="mod-voice" class="module-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Voice & Audio Mixer</h2>
+      </div>
 
-    let avatarImg = null;
-    let audioBlob = null;
-    let mediaRecorderMic = null;
-    let micChunks = [];
-    let wakeLock = null;
+      <label>1. Record Voiceover (Android Mic):</label>
+      <div class="btn-row">
+        <button id="startRecBtn" class="btn btn-danger">🎙️ Record</button>
+        <button id="stopRecBtn" class="btn btn-secondary" disabled>⏹️ Stop</button>
+      </div>
 
-    // Draw initial preview frame
-    function drawFrame(progress, captionText, isOutro = false) {
-      const W = canvas.width;
-      const H = canvas.height;
+      <label style="margin-top:14px;" for="voiceUploadInput">2. Ya Audio File Upload Karein (MP3/WAV):</label>
+      <input type="file" id="voiceUploadInput" accept="audio/*" />
 
-      // Background gradient
-      const grad = ctx.createLinearGradient(0, 0, 0, H);
-      grad.addColorStop(0, '#101827');
-      grad.addColorStop(1, '#080808');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
+      <audio id="voicePreview" controls style="display:none;"></audio>
+      <span class="status-badge" id="voiceStatus">Koi voiceover select nahi hai (Default 10s timer chalega)</span>
 
-      // Subtle Amber Glow
-      ctx.beginPath();
-      ctx.arc(W / 2, H * 0.38, 260, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
-      ctx.fill();
+      <label style="margin-top:14px;" for="voiceVolSlider">Voice Volume:</label>
+      <input type="range" id="voiceVolSlider" min="0.2" max="1.5" step="0.1" value="1.0" />
 
-      // Avatar with slow zoom
-      const scale = 1.0 + progress * 0.08;
-      ctx.save();
-      ctx.translate(W / 2, H * 0.38);
-      ctx.scale(scale, scale);
+      <label for="bgMusicInput">3. Background Music (Optional MP3/WAV):</label>
+      <input type="file" id="bgMusicInput" accept="audio/*" />
+      <span class="status-badge" id="bgMusicStatus">No background music selected</span>
 
-      if (avatarImg) {
-        const size = 440;
-        ctx.beginPath();
-        ctx.arc(0, 0, size / 2, 0, Math.PI * 2);
-        ctx.clip();
-        ctx.drawImage(avatarImg, -size / 2, -size / 2, size, size);
-      } else {
-        // Placeholder Masked Emblem
-        ctx.beginPath();
-        ctx.arc(0, 0, 180, 0, Math.PI * 2);
-        ctx.fillStyle = '#182234';
-        ctx.fill();
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = '#F59E0B';
-        ctx.stroke();
+      <label style="margin-top:12px;" for="bgVolSlider">Background Music Volume:</label>
+      <input type="range" id="bgVolSlider" min="0" max="0.8" step="0.05" value="0.2" />
 
-        ctx.fillStyle = '#F59E0B';
-        ctx.font = 'bold 46px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('BYAAYU', 0, 15);
-      }
-      ctx.restore();
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="document.querySelector('[data-target=\'mod-avatar\']').click()">
+          Next: Avatar →
+        </button>
+      </div>
+    </div>
+  </section>
 
-      // Top Watermark
-      ctx.fillStyle = 'rgba(255,255,255,0.7)';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('@byaayu.store', W / 2, 70);
+  <!-- MODULE D: AVATAR STUDIO -->
+  <section id="mod-avatar" class="module-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Avatar & Visual Studio</h2>
+      </div>
 
-      // Outro vs Captions
-      if (isOutro) {
-        ctx.fillStyle = 'rgba(8, 8, 8, 0.85)';
-        ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#F59E0B';
-        ctx.font = 'bold 64px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('ByAayu', W / 2, H / 2 - 20);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '32px sans-serif';
-        ctx.fillText('Build. Grow. Succeed.', W / 2, H / 2 + 45);
-      } else if (captionText) {
-        // Caption Box
-        const boxY = H * 0.72;
-        ctx.fillStyle = 'rgba(8, 8, 8, 0.78)';
-        ctx.fillRect(50, boxY - 55, W - 100, 190);
-        ctx.strokeStyle = '#F59E0B';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(50, boxY - 55, W - 100, 190);
+      <label for="avatarUploadInput">Upload ByAayu Masked Portrait (Auto-saves as Default):</label>
+      <input type="file" id="avatarUploadInput" accept="image/*" />
+      <span class="status-badge" id="avatarStatus">Default dark theme emblem active</span>
 
-        // Word-wrapped Caption
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'bold 38px sans-serif';
-        ctx.textAlign = 'center';
-        wrapText(ctx, captionText, W / 2, boxY + 10, W - 150, 48);
-      }
-    }
+      <label style="margin-top:12px;" for="bgImageUploadInput">Custom Scene Background Image (Optional):</label>
+      <input type="file" id="bgImageUploadInput" accept="image/*" />
 
-    function wrapText(context, text, x, y, maxWidth, lineHeight) {
-      const words = text.split(' ');
-      let line = '';
-      for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + ' ';
-        const metrics = context.measureText(testLine);
-        if (metrics.width > maxWidth && n > 0) {
-          context.fillText(line, x, y);
-          line = words[n] + ' ';
-          y += lineHeight;
-        } else {
-          line = testLine;
-        }
-      }
-      context.fillText(line, x, y);
-    }
+      <label for="avatarScaleSlider">Avatar Size (Zoom Base):</label>
+      <input type="range" id="avatarScaleSlider" min="0.7" max="1.4" step="0.05" value="1.0" />
 
-    // Initial render
-    drawFrame(0, 'ByAayu AI Reel Studio Ready');
+      <label for="avatarYSlider">Avatar Vertical Position:</label>
+      <input type="range" id="avatarYSlider" min="-120" max="120" step="10" value="0" />
 
-    // Avatar Upload Handler
-    avatarInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const img = new Image();
-      img.onload = () => {
-        avatarImg = img;
-        avatarStatus.textContent = `Loaded: ${file.name}`;
-        drawFrame(0, scriptInput.value.split('\n')[0] || '');
-      };
-      img.src = URL.createObjectURL(file);
-    });
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="document.querySelector('[data-target=\'mod-maker\']').click()">
+          Next: Video Maker →
+        </button>
+      </div>
+    </div>
+  </section>
 
-    // Mic Recording Handler
-    recordBtn.addEventListener('click', async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        micChunks = [];
-        mediaRecorderMic = new MediaRecorder(stream);
-        mediaRecorderMic.ondataavailable = (e) => {
-          if (e.data.size > 0) micChunks.push(e.data);
-        };
-        mediaRecorderMic.onstop = () => {
-          audioBlob = new Blob(micChunks, { type: 'audio/webm' });
-          audioPreview.src = URL.createObjectURL(audioBlob);
-          audioPreview.style.display = 'block';
-          voiceStatus.textContent = 'Voice recorded & ready!';
-          stream.getTracks().forEach(t => t.stop());
-        };
-        mediaRecorderMic.start();
-        recordBtn.disabled = true;
-        stopRecordBtn.disabled = false;
-        voiceStatus.textContent = '🔴 Recording... Apni script bolein';
-      } catch (err) {
-        voiceStatus.textContent = 'Mic error: HTTPS ya permission check karein.';
-      }
-    });
+  <!-- MODULE E/F/H: VIDEO MAKER & RENDERER -->
+  <section id="mod-maker" class="module-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Video Maker & Renderer</h2>
+      </div>
 
-    stopRecordBtn.addEventListener('click', () => {
-      if (mediaRecorderMic && mediaRecorderMic.state !== 'inactive') {
-        mediaRecorderMic.stop();
-        recordBtn.disabled = false;
-        stopRecordBtn.disabled = true;
-      }
-    });
+      <div class="canvas-wrapper">
+        <canvas id="reelCanvas" width="720" height="1280"></canvas>
+      </div>
 
-    // Audio File Upload Handler
-    audioUpload.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      audioBlob = file;
-      audioPreview.src = URL.createObjectURL(audioBlob);
-      audioPreview.style.display = 'block';
-      voiceStatus.textContent = `Audio loaded: ${file.name}`;
-    });
+      <label style="margin-top:14px;" for="captionSizeSlider">Caption Font Size:</label>
+      <input type="range" id="captionSizeSlider" min="28" max="48" step="2" value="38" />
 
-    // Wake Lock helper for Android
-    async function requestWakeLock() {
-      try {
-        if ('wakeLock' in navigator) {
-          wakeLock = await navigator.wakeLock.request('screen');
-        }
-      } catch (e) {}
-    }
+      <button id="exportReelBtn" class="btn btn-primary" style="width:100%;">
+        🎬 Generate & Export Reel
+      </button>
 
-    // Video Render Engine
-    renderBtn.addEventListener('click', async () => {
-      renderBtn.disabled = true;
-      outputVideo.style.display = 'none';
-      downloadLink.style.display = 'none';
-      await requestWakeLock();
+      <div class="progress-bar-wrap" id="renderProgressWrap">
+        <div class="progress-bar-fill" id="renderProgressFill"></div>
+      </div>
 
-      const lines = scriptInput.value
-        .split('\n')
-        .map(l => l.trim())
-        .filter(l => l.length > 0);
-      if (lines.length === 0) lines.push('ByAayu AI Reel Studio');
+      <span class="status-badge" id="renderStatus">Ready to render (720×1280 @ 24 FPS)</span>
 
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const dest = audioCtx.createMediaStreamDestination();
-      let durationSec = 10;
-      let audioSource = null;
+      <video id="finalVideoPreview" controls style="display:none;"></video>
+      <a id="downloadReelBtn" class="download-btn" download="ByAayu-Reel.webm">⬇️ Download Final Video</a>
+    </div>
+  </section>
 
-      if (audioBlob) {
-        try {
-          const arrayBuf = await audioBlob.arrayBuffer();
-          const audioBuffer = await audioCtx.decodeAudioData(arrayBuf);
-          durationSec = Math.max(audioBuffer.duration + 2.5, 4); // +2.5s outro
-          audioSource = audioCtx.createBufferSource();
-          audioSource.buffer = audioBuffer;
-          audioSource.connect(dest);
-        } catch (err) {
-          renderStatus.textContent = 'Audio decode warning, silent video render ho raha hai...';
-        }
-      }
+  <!-- MODULE G: BRAND SETTINGS -->
+  <section id="mod-settings" class="module-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Brand Identity Settings</h2>
+      </div>
 
-      const canvasStream = canvas.captureStream(24);
-      const combinedTracks = [
-        ...canvasStream.getVideoTracks(),
-        ...dest.stream.getAudioTracks()
-      ];
-      const combinedStream = new MediaStream(combinedTracks);
+      <label for="brandNameInput">Brand Name (Outro Title):</label>
+      <input type="text" id="brandNameInput" value="ByAayu" />
 
-      let mimeType = 'video/webm;codecs=vp8,opus';
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/webm';
-      }
+      <label for="taglineInput">Brand Tagline:</label>
+      <input type="text" id="taglineInput" value="Build. Grow. Succeed." />
 
-      const recorder = new MediaRecorder(combinedStream, { mimeType });
-      const chunks = [];
+      <label for="watermarkInput">Top Watermark Handle:</label>
+      <input type="text" id="watermarkInput" value="@byaayu.store" />
 
-      recorder.ondataavailable = (e) => {
-        if (e.data.size > 0) chunks.push(e.data);
-      };
+      <button id="saveBrandBtn" class="btn btn-primary" style="width:100%;">
+        Save Brand Identity
+      </button>
+      <span class="status-badge" id="brandSaveStatus">Theme: Dark Navy (#101827) & Amber Gold (#F59E0B)</span>
+    </div>
+  </section>
 
-      recorder.onstop = () => {
-        const videoBlob = new Blob(chunks, { type: mimeType });
-        const videoUrl = URL.createObjectURL(videoBlob);
-        outputVideo.src = videoUrl;
-        outputVideo.style.display = 'block';
-        downloadLink.href = videoUrl;
-        downloadLink.style.display = 'block';
-        renderStatus.textContent = '✅ Reel ready! Neeche preview dekhein ya download karein.';
-        renderBtn.disabled = false;
-        if (wakeLock) wakeLock.release();
-        audioCtx.close();
-      };
-
-      recorder.start();
-      if (audioSource) audioSource.start(0);
-
-      const startTime = performance.now();
-      const outroDuration = 2.5;
-      const contentDuration = Math.max(durationSec - outroDuration, 2);
-
-      function renderLoop(now) {
-        const elapsed = (now - startTime) / 1000;
-        if (elapsed >= durationSec) {
-          recorder.stop();
-          return;
-        }
-
-        const pct = Math.min(100, Math.round((elapsed / durationSec) * 100));
-        renderStatus.textContent = `⏳ Rendering Reel... ${pct}% (${elapsed.toFixed(1)}s / ${durationSec.toFixed(1)}s)`;
-
-        if (elapsed >= contentDuration) {
-          drawFrame(1, '', true);
-        } else {
-          const sceneIndex = Math.min(
-            lines.length - 1,
-            Math.floor((elapsed / contentDuration) * lines.length)
-          );
-          const overallProgress = elapsed / contentDuration;
-          drawFrame(overallProgress, lines[sceneIndex], false);
-        }
-
-        requestAnimationFrame(renderLoop);
-      }
-
-      requestAnimationFrame(renderLoop);
-    });
-  </script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
